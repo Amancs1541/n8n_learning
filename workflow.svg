@@ -1,0 +1,137 @@
+<svg viewBox="0 0 800 1400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#43e97b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#38f9d7;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="1400" fill="#f8f9fa"/>
+  
+  <!-- 1. TRIGGER -->
+  <rect x="150" y="20" width="500" height="80" rx="8" fill="url(#grad1)" filter="url(#shadow)"/>
+  <text x="400" y="50" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white" text-anchor="middle">1. TRIGGER</text>
+  <text x="400" y="75" font-family="Arial, sans-serif" font-size="13" fill="white" text-anchor="middle">Webhook, Cron, Email, Slack, API, File</text>
+  
+  <!-- Arrow -->
+  <path d="M 400 100 L 400 130" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+  
+  <!-- 2. PRE-PROCESSING -->
+  <rect x="150" y="130" width="500" height="95" rx="8" fill="url(#grad2)" filter="url(#shadow)"/>
+  <text x="400" y="155" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white" text-anchor="middle">2. PRE-PROCESSING LAYER</text>
+  <text x="400" y="177" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Cleaning / Parsing / OCR / Extraction</text>
+  <text x="400" y="195" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Normalization (JSON, text, language)</text>
+  <text x="400" y="213" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Chunking / Splitting</text>
+  
+  <!-- Arrow -->
+  <path d="M 400 225 L 400 255" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+  
+  <!-- 3. LLM STEP 1 -->
+  <rect x="150" y="255" width="500" height="95" rx="8" fill="url(#grad3)" filter="url(#shadow)"/>
+  <text x="400" y="280" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white" text-anchor="middle">3. LLM STEP 1: UNDERSTANDING</text>
+  <text x="400" y="302" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Intent classification</text>
+  <text x="400" y="320" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Entity extraction • Fact extraction</text>
+  <text x="400" y="338" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Confidence scoring</text>
+  
+  <!-- Arrow -->
+  <path d="M 400 350 L 400 380" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+  
+  <!-- 4. LOGIC/ROUTING -->
+  <rect x="150" y="380" width="500" height="95" rx="8" fill="url(#grad1)" filter="url(#shadow)"/>
+  <text x="400" y="405" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white" text-anchor="middle">4. LOGIC / ROUTING LAYER</text>
+  <text x="400" y="427" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">IF / Switch / Branching</text>
+  <text x="400" y="445" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Missing fields → Re-prompt</text>
+  <text x="400" y="463" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Low confidence → Human review</text>
+  
+  <!-- Arrow -->
+  <path d="M 400 475 L 400 505" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+  
+  <!-- 5. LLM STEP 2 -->
+  <rect x="150" y="505" width="500" height="95" rx="8" fill="url(#grad3)" filter="url(#shadow)"/>
+  <text x="400" y="530" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white" text-anchor="middle">5. LLM STEP 2: GENERATION</text>
+  <text x="400" y="552" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Draft response • Summaries</text>
+  <text x="400" y="570" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Content creation • Reasoning</text>
+  <text x="400" y="588" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Multi-step problem solving</text>
+  
+  <!-- Arrow -->
+  <path d="M 400 600 L 400 630" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+  
+  <!-- 6. VALIDATION -->
+  <rect x="150" y="630" width="500" height="95" rx="8" fill="url(#grad2)" filter="url(#shadow)"/>
+  <text x="400" y="655" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white" text-anchor="middle">6. VALIDATION LAYER</text>
+  <text x="400" y="677" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">JSON schema validation • Regex checks</text>
+  <text x="400" y="695" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Required fields • Type checks</text>
+  <text x="400" y="713" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Length limits</text>
+  
+  <!-- Arrow -->
+  <path d="M 400 725 L 400 755" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+  
+  <!-- 7. EVALUATION -->
+  <rect x="150" y="755" width="500" height="95" rx="8" fill="url(#grad4)" filter="url(#shadow)"/>
+  <text x="400" y="780" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white" text-anchor="middle">7. EVALUATION LAYER</text>
+  <text x="400" y="802" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">LLM-as-a-judge scoring (1–5)</text>
+  <text x="400" y="820" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Accuracy / Relevance / Tone checks</text>
+  <text x="400" y="838" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Consistency • Threshold routing</text>
+  
+  <!-- Arrow -->
+  <path d="M 400 850 L 400 880" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+  
+  <!-- 8. DECISION ENGINE -->
+  <rect x="150" y="880" width="500" height="110" rx="8" fill="url(#grad1)" filter="url(#shadow)"/>
+  <text x="400" y="905" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white" text-anchor="middle">8. DECISION ENGINE</text>
+  <text x="400" y="927" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Accept • Retry (with modified prompt)</text>
+  <text x="400" y="945" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Fallback model (GPT-4 → GPT-4o mini)</text>
+  <text x="400" y="963" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Human-in-the-loop • Error workflow</text>
+  
+  <!-- Split arrows -->
+  <path d="M 400 990 L 400 1020 L 250 1020 L 250 1050" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+  <path d="M 400 1020 L 550 1020 L 550 1050" stroke="#333" stroke-width="2" fill="none"/>
+  
+  <!-- 9. OUTPUT -->
+  <rect x="50" y="1050" width="350" height="95" rx="8" fill="url(#grad3)" filter="url(#shadow)"/>
+  <text x="225" y="1075" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white" text-anchor="middle">9. OUTPUT / ACTION</text>
+  <text x="225" y="1097" font-family="Arial, sans-serif" font-size="11" fill="white" text-anchor="middle">Email / Slack / API / DB / CRM</text>
+  <text x="225" y="1115" font-family="Arial, sans-serif" font-size="11" fill="white" text-anchor="middle">File generation / Webhook response</text>
+  <text x="225" y="1133" font-family="Arial, sans-serif" font-size="11" fill="white" text-anchor="middle">Update records / Trigger next workflow</text>
+  
+  <!-- 10. FEEDBACK -->
+  <rect x="430" y="1050" width="320" height="95" rx="8" fill="url(#grad2)" filter="url(#shadow)"/>
+  <text x="590" y="1075" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white" text-anchor="middle">10. FEEDBACK LOOP</text>
+  <text x="590" y="1097" font-family="Arial, sans-serif" font-size="11" fill="white" text-anchor="middle">User corrections</text>
+  <text x="590" y="1115" font-family="Arial, sans-serif" font-size="11" fill="white" text-anchor="middle">Golden test cases</text>
+  <text x="590" y="1133" font-family="Arial, sans-serif" font-size="11" fill="white" text-anchor="middle">Prompt improvements</text>
+  
+  <!-- Arrows to logging -->
+  <path d="M 225 1145 L 225 1175 L 400 1175 L 400 1205" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+  <path d="M 590 1145 L 590 1175 L 400 1175" stroke="#333" stroke-width="2" fill="none"/>
+  
+  <!-- 11. LOGGING -->
+  <rect x="150" y="1205" width="500" height="95" rx="8" fill="url(#grad4)" filter="url(#shadow)"/>
+  <text x="400" y="1230" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white" text-anchor="middle">11. LOGGING &amp; OBSERVABILITY</text>
+  <text x="400" y="1252" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Inputs / Outputs • Errors / Exceptions</text>
+  <text x="400" y="1270" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Latency / Cost tracking</text>
+  <text x="400" y="1288" font-family="Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">Model versioning</text>
+  
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#333" />
+    </marker>
+  </defs>
+</svg>
