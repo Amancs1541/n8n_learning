@@ -1,0 +1,90 @@
+{
+  "name": "Execution Order",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -208,
+        0
+      ],
+      "id": "810898f8-42cf-455d-97e2-a1fcf5876092",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        144
+      ],
+      "id": "7fa2144f-771d-4882-90bb-38b317d72a28",
+      "name": "TOP",
+      "webhookId": "96ee1c72-8185-40ce-ac1d-17f57ef014f4"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        208,
+        -32
+      ],
+      "id": "e1a60b63-6177-471b-88c9-bae8a8d7fb65",
+      "name": "Bottom",
+      "webhookId": "f901d62e-cd87-408b-b671-7ff98e4cd7f2"
+    },
+    {
+      "parameters": {
+        "content": "#Execution order\nBranches are Order From There Position in the canvas , from top most to bottom most , if the branch has same height the left most branch will execute first "
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        -208
+      ],
+      "id": "de9710e6-de9b-4e7a-a3ba-1dab81b9e73a",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "TOP",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Bottom",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TOP": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "f6d8a1fd-0e32-44a1-9a95-5bb8df911f5e",
+  "meta": {
+    "instanceId": "70d8efb47deebf099ff3179b8260b873867d6d708ca0888b066637337896ece5"
+  },
+  "id": "YYI71H5UYwbSdnaqeeKBv",
+  "tags": []
+}

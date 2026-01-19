@@ -1,0 +1,437 @@
+{
+  "name": "Merge Complex Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a94b835a-825a-4d7c-8fc7-691ec7d359c5",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1DzxawkQI6m6_AwGrzRGRhPXIkDicEf53QeSUi0bV1nQ",
+          "mode": "list",
+          "cachedResultName": "n8n_sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DzxawkQI6m6_AwGrzRGRhPXIkDicEf53QeSUi0bV1nQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Raw Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DzxawkQI6m6_AwGrzRGRhPXIkDicEf53QeSUi0bV1nQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "0871ce9e-d868-4c38-881c-9b8537fe8fe7",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vEM0N2t4ZLwIb3us",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "34472f93-82bc-4efe-bef8-54db503dda11",
+              "leftValue": "={{ $json[\"Email ID \"] }}",
+              "rightValue": "@gmail.com",
+              "operator": {
+                "type": "string",
+                "operation": "endsWith"
+              }
+            },
+            {
+              "id": "b83069d5-16bf-42a8-bd13-00977d6dec93",
+              "leftValue": "={{ $json[\"Email ID \"] }}",
+              "rightValue": "@outlook",
+              "operator": {
+                "type": "string",
+                "operation": "endsWith"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "abd6860a-7273-4560-b88d-1f5baee32810",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9a83afea-4af1-4523-8679-3ceffa37bf49",
+              "name": "Mail Type",
+              "value": "Gmail Account",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        592,
+        -96
+      ],
+      "id": "e0d107c7-c161-4f02-931e-b609dfb21d61",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5c761b88-e1d6-4efb-8f8f-0b43473b0df0",
+              "name": "Mail Type",
+              "value": "Other Accounts",
+              "type": "string"
+            },
+            {
+              "id": "f8849299-bc1d-450e-80c0-f47026212cb6",
+              "name": "Domain",
+              "value": "={{ $json[\"Email ID \"].split(\"@\").last() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        752,
+        160
+      ],
+      "id": "815a25ae-4ff2-486e-8d2a-2d8f03e7f5c9",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "[\"Email ID \"]",
+        "outputDataFrom": "input1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        928,
+        -112
+      ],
+      "id": "b62ab9ea-c842-4eac-af12-d8256cdcae4c",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1DzxawkQI6m6_AwGrzRGRhPXIkDicEf53QeSUi0bV1nQ",
+          "mode": "list",
+          "cachedResultName": "n8n_sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DzxawkQI6m6_AwGrzRGRhPXIkDicEf53QeSUi0bV1nQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1874940388,
+          "mode": "list",
+          "cachedResultName": "Summary Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DzxawkQI6m6_AwGrzRGRhPXIkDicEf53QeSUi0bV1nQ/edit#gid=1874940388"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        768,
+        -304
+      ],
+      "id": "5ed5b839-3241-48c0-97e5-b38700514b3c",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vEM0N2t4ZLwIb3us",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "[\"Email ID \"]",
+        "joinMode": "keepEverything",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1296,
+        64
+      ],
+      "id": "12bafd65-4caa-46d6-a90d-833cd234ec5f",
+      "name": "Merge1"
+    }
+  ],
+  "pinData": {
+    "Merge1": [
+      {
+        "json": {
+          "row_number": 2,
+          "First Name": "Aman",
+          "Last name": "Varma",
+          "Email ID ": "av401718@gmail.com",
+          "Urgency": "TRUE\n",
+          "Message ": "I have sent an email to Aman regarding the accommodation request for Berlin. The email explains that as an AI assistant, I cannot directly search for or book accommodations but have provided recommendations for online travel agencies and accommodation platforms.",
+          "Data and Time ": "2026-01-11"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      },
+      {
+        "json": {
+          "row_number": 3,
+          "First Name": "Aman",
+          "Last name": "Varma",
+          "Email ID ": "work.aman.v@gmail.com",
+          "Urgency": "FALSE\n",
+          "Message ": "Your email with the troubleshooting steps for your PC has been sent to work.aman.v@gmail.com.",
+          "Data and Time ": "2026-01-11"
+        },
+        "pairedItem": {
+          "item": 1
+        }
+      },
+      {
+        "json": {
+          "row_number": 2,
+          "First Name": "Aman",
+          "Last name": "Varma",
+          "Email ID ": "av401718@gmail.com",
+          "Urgency": "TRUE\n",
+          "Message ": "I have sent an email to Aman regarding the accommodation request for Berlin. The email explains that as an AI assistant, I cannot directly search for or book accommodations but have provided recommendations for online travel agencies and accommodation platforms.",
+          "Data and Time ": "2026-01-11"
+        },
+        "pairedItem": {
+          "item": 2
+        }
+      },
+      {
+        "json": {
+          "row_number": 3,
+          "First Name": "Aman",
+          "Last name": "Varma",
+          "Email ID ": "work.aman.v@gmail.com",
+          "Urgency": "FALSE\n",
+          "Message ": "Your email with the troubleshooting steps for your PC has been sent to work.aman.v@gmail.com.",
+          "Data and Time ": "2026-01-11"
+        },
+        "pairedItem": {
+          "item": 3
+        }
+      },
+      {
+        "json": {
+          "row_number": 2,
+          "First Name": "Aman",
+          "Last name": "Varma",
+          "Email ID ": "av401718@gmail.com",
+          "Urgency": "TRUE\n",
+          "Message ": "I have sent an email to Aman regarding the accommodation request for Berlin. The email explains that as an AI assistant, I cannot directly search for or book accommodations but have provided recommendations for online travel agencies and accommodation platforms.",
+          "Data and Time ": "2026-01-11"
+        },
+        "pairedItem": {
+          "item": 4
+        }
+      },
+      {
+        "json": {
+          "row_number": 3,
+          "First Name": "Aman",
+          "Last name": "Varma",
+          "Email ID ": "work.aman.v@gmail.com",
+          "Urgency": "FALSE\n",
+          "Message ": "Your email with the troubleshooting steps for your PC has been sent to work.aman.v@gmail.com.",
+          "Data and Time ": "2026-01-11"
+        },
+        "pairedItem": {
+          "item": 5
+        }
+      },
+      {
+        "json": {
+          "row_number": 2,
+          "First Name": "Aman",
+          "Last name": "Varma",
+          "Email ID ": "varma1802@outlook.com",
+          "Urgency": "",
+          "Message ": "Database errrpr",
+          "Data and Time ": "2026-01-12",
+          "Called": false,
+          "Mail Type": "Other Accounts",
+          "Domain": "outlook.com"
+        },
+        "pairedItem": {
+          "item": 0,
+          "input": 1
+        }
+      },
+      {
+        "json": {
+          "row_number": 6,
+          "First Name": "dd",
+          "Last name": "dd",
+          "Email ID ": "aman@hotmail.com",
+          "Urgency": "TRUE\n",
+          "Message ": "dd",
+          "Data and Time ": "d",
+          "Called": "Trye",
+          "Mail Type": "Other Accounts",
+          "Domain": "hotmail.com"
+        },
+        "pairedItem": {
+          "item": 1,
+          "input": 1
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "5934c034-8a11-4638-8799-3215ed286e1e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "70d8efb47deebf099ff3179b8260b873867d6d708ca0888b066637337896ece5"
+  },
+  "id": "-6BvITRK1FRUCBd3S1ErX",
+  "tags": []
+}

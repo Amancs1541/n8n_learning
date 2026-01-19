@@ -1,0 +1,439 @@
+{
+  "name": "Evaluation Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        160,
+        544
+      ],
+      "id": "a91f2336-7837-4e77-8047-24a91cfd8723",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "ak4XGfbjWphLYun4",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst allowed = [\"cancel\", \"billing\", \"refund\", \"technical\", \"general\"];\n\nconst updatedItems = items.map((item) => {\n  const raw = item.json.text; // <-- FIXED\n\n  // Parse JSON string\n  const o = JSON.parse(raw);\n\n  if (!allowed.includes(o.intent)) {\n    throw new Error(\"Invalid intent\");\n  }\n\n  if (o.confidence < 0 || o.confidence > 1) {\n    throw new Error(\"Invalid confidence\");\n  }\n\n  // Replace item.json with validated object\n  item.json = o;\n  return item;\n});\n\nreturn updatedItems;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        480
+      ],
+      "id": "cc5a1270-d3e9-48dd-8e7d-4b24d813c7d0",
+      "name": "Rule Based Validation"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1008,
+        192
+      ],
+      "id": "1dc42b16-51b9-4e2e-aee5-5254b60fbf21",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "htPNfUofaowG7Ttx",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Original message:\n\n{{ $json.issue_summary }}\nPredicted intent:\n{{ $json.intent }}\n\nPredicted Confidence:\n{{ $json.confidence_score }}\n\nIs this classification correct?\n\nScore accuracy from 1 to 5.\nReturn ONLY a number data.\n",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are evaluating an AI classification result.\nBe strict and objective.\n"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        992,
+        0
+      ],
+      "id": "1ec78a91-216d-48a0-8606-b55e5e5c6e44",
+      "name": "LLM-as-a-Judge"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Classify the following customer message into one intent.\n\nAllowed intents:\n- cancel\n- refund\n- billing\n- technical\n- general\n\nMessage:\n\"{{ $json.Message }}\"\n\nReturn ONLY valid JSON:\n{\n  \"intent\": string,\n  \"confidence\": number between 0 and 1\n}\n",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a customer support intent classification assistant. Be precise and consistent."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        160,
+        336
+      ],
+      "id": "adda64f2-1a3d-47a6-815d-5ffeec158425",
+      "name": "OpenAI Node – Classification"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "08f6c8dd-5eed-45a9-97c2-e185d8e406c2",
+              "leftValue": "={{ $json.text.toNumber() }}",
+              "rightValue": 0.7,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "c9bc98be-fcbe-4e10-bd98-06b1b850e47f",
+              "leftValue": "={{ $json.text.toNumber() }}",
+              "rightValue": 3,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1440,
+        0
+      ],
+      "id": "277be65c-7918-4b2e-bec8-ba72b078a97c",
+      "name": "IF Statement"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1acb2d2-aeeb-4561-b53c-c8504f54b3d6",
+              "name": "Status",
+              "value": "Accepted",
+              "type": "string"
+            },
+            {
+              "id": "e62b42af-c0ef-4a65-b75e-773f03064f65",
+              "name": "Intent",
+              "value": "={{ $json.text.toNumber() }}",
+              "type": "string"
+            },
+            {
+              "id": "7ea3cb11-3c32-4beb-8014-f1c9ecd2dd6b",
+              "name": "Confidence",
+              "value": "={{ $('When Executed by Another Workflow').item.json.confidence_score }}",
+              "type": "number"
+            },
+            {
+              "id": "fd3890a9-5c4e-46ba-84b5-38dc4f9b67bf",
+              "name": "Judge Score",
+              "value": "={{ $('LLM-as-a-Judge').item.json.text.toNumber() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1744,
+        -96
+      ],
+      "id": "ef00bedc-d6ce-41c4-a566-1e3ad3a5d9fd",
+      "name": "Accepted"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f4cbc8f1-9b77-41a2-a787-f0198ad310dc",
+              "name": "Status",
+              "value": "Rejected",
+              "type": "string"
+            },
+            {
+              "id": "99652b30-acac-47ea-b6d0-e33fe0ddf166",
+              "name": "Reason",
+              "value": "Low Confidence",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1744,
+        96
+      ],
+      "id": "3bfbcdaf-76b5-421f-9ef8-5380529a0a0c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "chatId": "7608634339",
+        "text": "=One Golden Test Case : {{ $json.Status }}\nThe Test Case is : {{ $('On form submission').item.json.Message }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1952,
+        -96
+      ],
+      "id": "6b3fb583-0d44-4a3e-ab21-d79e67f5c107",
+      "name": "Send a text message",
+      "webhookId": "e3f94688-e68f-48f9-aa6a-31a2bd1caf6d",
+      "credentials": {
+        "telegramApi": {
+          "id": "OHGTKi0Xi0xmUEgR",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "errorMessage": "The Predication has Some Error"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1952,
+        96
+      ],
+      "id": "07e6e80c-5b6a-4845-8b8f-16cae04d16f3",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        608,
+        0
+      ],
+      "id": "a1799214-dad2-44eb-8859-11bbca557e1a",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "41c02aa3-a6ca-4cda-a740-765921296dde",
+              "name": "intent",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        480
+      ],
+      "id": "09aaeb5c-0c3c-4c76-9c23-6df175bb357e",
+      "name": "Edit Fields1"
+    }
+  ],
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "intent": "refund",
+          "order_id": "12345",
+          "product": "Laptop",
+          "issue_summary": "Customer is requesting a refund for a recently purchased laptop.",
+          "confidence_score": 0.99
+        }
+      }
+    ],
+    "LLM-as-a-Judge": [
+      {
+        "json": {
+          "text": "5"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ],
+    "Accepted": [
+      {
+        "json": {
+          "Status": "Accepted",
+          "Intent": "5",
+          "Confidence": 0.99,
+          "Judge Score": "5"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "OpenAI Node – Classification",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rule Based Validation": {
+      "main": [
+        []
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "LLM-as-a-Judge",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Node – Classification": {
+      "main": [
+        []
+      ]
+    },
+    "LLM-as-a-Judge": {
+      "main": [
+        [
+          {
+            "node": "IF Statement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Statement": {
+      "main": [
+        [
+          {
+            "node": "Accepted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accepted": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "LLM-as-a-Judge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "321d7e10-f465-46a9-9945-1acea0eabe22",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "70d8efb47deebf099ff3179b8260b873867d6d708ca0888b066637337896ece5"
+  },
+  "id": "4eLT0MXIThEcOSgi3FYJY",
+  "tags": []
+}

@@ -1,0 +1,545 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Inquiry Form ",
+        "formDescription": "This is Inquiry form created by AV",
+        "formFields": {
+          "values": [
+            {
+              "fieldName": "FIrst Name",
+              "fieldLabel": "FIrst Name",
+              "placeholder": "Enter your First Name"
+            },
+            {
+              "fieldName": "Last Name",
+              "fieldLabel": "Last Name",
+              "placeholder": "Enter Your Last Name"
+            },
+            {
+              "fieldName": "Email Id",
+              "fieldLabel": "Email Id",
+              "fieldType": "email",
+              "placeholder": "Enter Your Email",
+              "requiredField": true
+            },
+            {
+              "fieldName": "Inquiry Level",
+              "fieldLabel": "Inquiry Level",
+              "fieldType": "dropdown",
+              "defaultValue": "0",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1"
+                  },
+                  {
+                    "option": "2"
+                  },
+                  {
+                    "option": "3"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldName": "Message",
+              "fieldLabel": "Message",
+              "fieldType": "textarea",
+              "placeholder": "Enter Your Message "
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f00ac2df-be25-4d75-b34c-6cdc1499cbcb",
+      "name": "On form submission",
+      "webhookId": "b5e73016-4e58-4a87-a2f6-818060f8c1b0"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=User request: {{ $json['Message '] }}\n\nSend this email to: {{ $json['Email ID '] }}\nUse the recipient’s name: {{$json[\"First Name\"]}}\n",
+        "options": {
+          "systemMessage": "=You are a professional support assistant and email designer. \nYour task is to read the user's request and generate a clear, professional HTML email response. \nThe email should work in Gmail, Outlook, and mobile devices. \nUse a table-based layout, inline CSS, web-safe fonts, and a maximum width of 600px. \nInclude a header, main content section with the solution, a call-to-action if needed, and a footer. \nReturn a complete HTML email ready to send.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "9613a481-0b92-4535-be9a-1ffac70b6160",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        368,
+        176
+      ],
+      "id": "f0778f9a-cc98-4760-a00b-0c8bf50b10e1",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "htPNfUofaowG7Ttx",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        608,
+        176
+      ],
+      "id": "dbbe6c22-bb43-4a4f-9324-34c86cfc08eb",
+      "name": "Send a message in Gmail",
+      "webhookId": "b26432e0-961f-437f-a545-90a250bc03ad",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "cD3SnMJya9e85Sk8",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1DzxawkQI6m6_AwGrzRGRhPXIkDicEf53QeSUi0bV1nQ",
+          "mode": "list",
+          "cachedResultName": "n8n_sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DzxawkQI6m6_AwGrzRGRhPXIkDicEf53QeSUi0bV1nQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1874940388,
+          "mode": "list",
+          "cachedResultName": "Summary Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DzxawkQI6m6_AwGrzRGRhPXIkDicEf53QeSUi0bV1nQ/edit#gid=1874940388"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "First Name": "={{ $('RAW Sheet for Inquiry').item.json['First Name'] }}",
+            "Last name": "={{ $('RAW Sheet for Inquiry').item.json['Last name'] }}",
+            "Email ID ": "={{ $('RAW Sheet for Inquiry').item.json['Email ID '] }}",
+            "Urgency": "={{ $('RAW Sheet for Inquiry').item.json.Urgency }}",
+            "Message ": "={{ $json.output }}",
+            "Data and Time ": "={{ $('RAW Sheet for Inquiry').item.json['Data and Time '] }}"
+          },
+          "matchingColumns": [
+            "Email ID "
+          ],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last name",
+              "displayName": "Last name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email ID ",
+              "displayName": "Email ID ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Urgency",
+              "displayName": "Urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message ",
+              "displayName": "Message ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Data and Time ",
+              "displayName": "Data and Time ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        768,
+        0
+      ],
+      "id": "2715572b-3bf4-4536-a802-e228cca2c426",
+      "name": "Summary Sheet For Help Desk",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vEM0N2t4ZLwIb3us",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1DzxawkQI6m6_AwGrzRGRhPXIkDicEf53QeSUi0bV1nQ",
+          "mode": "list",
+          "cachedResultName": "n8n_sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DzxawkQI6m6_AwGrzRGRhPXIkDicEf53QeSUi0bV1nQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Raw Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DzxawkQI6m6_AwGrzRGRhPXIkDicEf53QeSUi0bV1nQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "First Name": "={{ $json['FIrst Name'] }}",
+            "Last name": "={{ $json['Last Name'] }}",
+            "Email ID ": "={{ $json['Email Id'] }}",
+            "Urgency": "={{ Number($json[\"Inquiry Level\"]) === 3 ? \"TRUE\" : \"FALSE\" }}\n",
+            "Message ": "={{ $json.Message }}",
+            "Data and Time ": "={{ $now.format('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [
+            "Email ID "
+          ],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last name",
+              "displayName": "Last name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email ID ",
+              "displayName": "Email ID ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Urgency",
+              "displayName": "Urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message ",
+              "displayName": "Message ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Data and Time ",
+              "displayName": "Data and Time ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "06477610-0343-40a1-a399-765f3d638e90",
+      "name": "RAW Sheet for Inquiry",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vEM0N2t4ZLwIb3us",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('On form submission').item.json['Inquiry Level'] }}",
+                    "rightValue": "3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "95102936-0fc7-41cd-87ec-afd8836cc165"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "4b52adc8-13d5-4aaa-9acf-a1143826b072",
+                    "leftValue": "={{ $('On form submission').item.json['Inquiry Level'] }}",
+                    "rightValue": "3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEquals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        976,
+        0
+      ],
+      "id": "89e7d59f-e3e5-4d7d-9ebd-a97918dca0fa",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "chatId": "7608634339",
+        "text": "=Check The Urgent Message From {{ $('Summary Sheet For Help Desk').item.json['Email ID '] }} inin Your Sheet",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1232,
+        -32
+      ],
+      "id": "c3d35957-c173-47ff-9131-528945f982ae",
+      "name": "Send a text message",
+      "webhookId": "2086bc5e-ae27-422c-ba86-504f7dc5f65c",
+      "credentials": {
+        "telegramApi": {
+          "id": "OHGTKi0Xi0xmUEgR",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "FIrst Name": "Aman",
+          "Last Name": "Varma",
+          "Email Id": "work.aman.v@gmail.com",
+          "Inquiry Level": "1",
+          "Message": "PC is not working properly",
+          "submittedAt": "2026-01-11T15:30:58.706+01:00",
+          "formMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ],
+    "AI Agent": [
+      {
+        "json": {
+          "output": "Your email with the troubleshooting steps for your PC has been sent to work.aman.v@gmail.com."
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "RAW Sheet for Inquiry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Summary Sheet For Help Desk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RAW Sheet for Inquiry": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summary Sheet For Help Desk": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "d1acb7ff-49ce-4a18-b94a-d50d489e78d8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "70d8efb47deebf099ff3179b8260b873867d6d708ca0888b066637337896ece5"
+  },
+  "id": "Oq91qxN7y-mPgHNtjhotL",
+  "tags": []
+}

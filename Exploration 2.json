@@ -1,0 +1,280 @@
+{
+  "name": "Exploration 2",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1DzxawkQI6m6_AwGrzRGRhPXIkDicEf53QeSUi0bV1nQ",
+          "mode": "list",
+          "cachedResultName": "n8n_sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DzxawkQI6m6_AwGrzRGRhPXIkDicEf53QeSUi0bV1nQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Raw Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DzxawkQI6m6_AwGrzRGRhPXIkDicEf53QeSUi0bV1nQ/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Data and Time ",
+              "lookupValue": "={{ $today.format('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "ef5623eb-4abd-4732-8cba-42247ab90685",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vEM0N2t4ZLwIb3us",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        624,
+        0
+      ],
+      "id": "b2886ee8-4e76-432f-97c1-d57d3f80ac3b",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b71f799c-2b87-4329-86d9-7936327c057f",
+              "leftValue": "={{ $json.Called }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "bb875b2d-19ca-4e88-baa9-2f86d4879def",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "jsCode": "const inputItem = $input.first();\nconst rows = inputItem.json.data;\n\nlet combinedText = \"\";\n\nfor (let i = 0; i < rows.length; i++) {\n  const row = rows[i];\n\n  combinedText += `\nRecord ${i + 1}:\nFirst Name: ${row[\"First Name\"] || \"\"}\nLast Name: ${row[\"Last name\"] || \"\"}\nEmail: ${row[\"Email ID \"] || \"\"}\nUrgency: ${row[\"Urgency\"] || \"normal\"}\nMessage: ${row[\"Message \"] || \"\"}\nDate and Time: ${row[\"Data and Time \"] || \"\"}\nCalled: ${row[\"Called\"]}\n\n------------------------\n`;\n}\n\nreturn [\n  {\n    json: {\n      combinedText: combinedText.trim()\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        832,
+        0
+      ],
+      "id": "4190c136-20e8-4c25-9191-2bbf2375b6a9",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "varma1802@outlook.com",
+        "subject": "Pending Works",
+        "emailType": "text",
+        "message": "={{ $json.combinedText }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "8515ec03-3a87-4606-80f0-746b588e50f9",
+      "name": "Send a message",
+      "webhookId": "d6bf1f2a-15fa-4f22-b0bb-2e4c37b40056",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "cD3SnMJya9e85Sk8",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        32,
+        0
+      ],
+      "id": "e5522fa6-8afb-489a-a469-493731a94904",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {
+    "Get row(s) in sheet": [
+      {
+        "json": {
+          "row_number": 2,
+          "First Name": "Aman",
+          "Last name": "Varma",
+          "Email ID ": "varma1802@outlook.com",
+          "Urgency": "",
+          "Message ": "Database errrpr",
+          "Data and Time ": "2026-01-12",
+          "Called": false
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      },
+      {
+        "json": {
+          "row_number": 3,
+          "First Name": "Aman",
+          "Last name": "Varma",
+          "Email ID ": "varma1802@gmail.com",
+          "Urgency": "TRUE\n",
+          "Message ": "Rok",
+          "Data and Time ": "2026-01-12",
+          "Called": false
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      },
+      {
+        "json": {
+          "row_number": 4,
+          "First Name": "Aman",
+          "Last name": "Varma",
+          "Email ID ": "av401718@gmail.com",
+          "Urgency": "TRUE\n",
+          "Message ": "Susye",
+          "Data and Time ": "2026-01-12",
+          "Called": true
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      },
+      {
+        "json": {
+          "row_number": 5,
+          "First Name": "Aman",
+          "Last name": "Varma",
+          "Email ID ": "work.aman.v@gmail.com",
+          "Urgency": "FALSE\n",
+          "Message ": "PC is not working properly",
+          "Data and Time ": "2026-01-12",
+          "Called": false
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "41a72489-7e06-4a53-8614-551a1364422c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "70d8efb47deebf099ff3179b8260b873867d6d708ca0888b066637337896ece5"
+  },
+  "id": "yovJZj7Ewv8k_v1VfES4p",
+  "tags": []
+}
